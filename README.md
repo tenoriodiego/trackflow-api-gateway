@@ -29,3 +29,23 @@ Service).
 
 Java 21, Spring Boot 4.1.1, Spring Cloud Gateway (WebFlux),
 Spring Security, OAuth2 Resource Server (JWT), Actuator.
+
+## Portas locais
+
+| Serviço | Porta local |
+|---|---|
+| API Gateway | 8080 |
+| Auth Service | 8081 |
+| Order Service | 8082 |
+| Delivery Service | 8083 |
+
+Em produção (Render), cada serviço usa a variável `PORT` da
+plataforma e o Gateway aponta para as URLs públicas via
+`AUTH_SERVICE_URL`, `ORDER_SERVICE_URL` e `DELIVERY_SERVICE_URL`.
+
+## Swagger
+
+A agregação do Swagger fica fora do escopo desta etapa. O Try it out
+de cada serviço continua sendo feito direto na URL do serviço; via
+Gateway, os prefixos externos (`/auth`, `/order`, `/delivery`)
+precisam ser incluídos manualmente no caminho.
