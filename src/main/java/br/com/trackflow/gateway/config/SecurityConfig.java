@@ -41,6 +41,9 @@ public class SecurityConfig {
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .cors(Customizer.withDefaults())
                 .authorizeExchange(exchanges -> exchanges
+                        // Preflight CORS nunca exige JWT
+                        .pathMatchers(HttpMethod.OPTIONS, "/**")
+                        .permitAll()
                         // Rotas públicas do Auth (cadastro, login e refresh)
                         .pathMatchers(HttpMethod.POST,
                                 "/auth/api/users",

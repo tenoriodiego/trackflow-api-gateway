@@ -49,3 +49,12 @@ A agregação do Swagger fica fora do escopo desta etapa. O Try it out
 de cada serviço continua sendo feito direto na URL do serviço; via
 Gateway, os prefixos externos (`/auth`, `/order`, `/delivery`)
 precisam ser incluídos manualmente no caminho.
+
+## CORS
+
+Origens permitidas: `https://tenoriodiego.github.io` e
+`http://localhost:5173`. Métodos: GET, POST, PUT, PATCH, DELETE e
+OPTIONS. Headers permitidos declarados explicitamente:
+`Authorization` e `Content-Type`. `allowCredentials` desligado, pois a
+autenticação é por Bearer Token, não por cookies. Requisições
+OPTIONS (preflight) não exigem JWT.
